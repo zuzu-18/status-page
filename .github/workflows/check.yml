@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [check.py, sites.json, .github/workflows/check.yml]
+    paths: [check.py, test_check.py, sites.json, .github/workflows/check.yml]
 
 permissions:
   contents: write
@@ -20,11 +20,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
+      - name: Test the checker
+        if: github.event_name == 'push'
+        run: python3 -m unittest -v
       - name: Get the previous results
         run: |
           if git ls-remote --exit-code origin data > /dev/null; then
             git fetch -q --depth 1 origin data
-            git show FETCH_HEAD:status.json > status.json
+            git show FETCH_HEAD:status.json > status.json || rm -f status.json
           fi
       - name: Check everything
         run: python3 check.py sites.json status.json

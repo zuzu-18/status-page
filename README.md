@@ -1,22 +1,33 @@
 # Status page
 
-Shows whether my websites are up and whether the latest automated test of each project passed.
+A log of whether my websites answer and whether the automated tests of my projects pass.
+
+Live at https://status-page-fawn-gamma.vercel.app
 
 ## How it works
 
-1. GitHub Actions runs `check.py` about every 15 minutes.
-2. The result is saved as `status.json` on the `data` branch, with 90 days of daily uptime.
+1. GitHub Actions runs `check.py`. It is scheduled every 15 minutes, but GitHub can start scheduled runs late or skip them.
+2. The result is saved as `status.json` on the `data` branch.
 3. `index.html` reads that file. There is no server and no database.
 
-A website counts as down only after two failed requests, five seconds apart. GitHub can start scheduled runs late, so the page always shows when the last check ran, and warns when it is old.
+`status.json` holds the state of each site and project, 90 days of daily totals, the last 400 response times of each site, and the last 200 log entries.
+
+## Rules
+
+- A website is "not answering" after two failed requests, five seconds apart. A redirect to another address, such as a login page, counts as a failure.
+- A log entry is added only when a website changes state or a project has a new run. Nothing is filled in afterwards.
+- A run is dated by when it started. GitHub's `updated_at` can change months after a run has ended.
+- A pass older than 30 days is shown in grey. If there has been no check for two hours, the page says so instead of showing old results as current.
+- The uptime percentage appears after 7 days of checks, and the response time chart after 24 checks.
 
 ## Add something
 
-Edit `sites.json`. A website with an empty `url` is shown as "Not live yet". For a project, `workflow` is the workflow file to follow; leave it empty to follow the latest run on `main`.
+Edit `sites.json`. For a project, `workflow` is the file name of the workflow to follow.
 
 ## Run it locally
 
 ```bash
+python3 -m unittest
 python3 check.py sites.json status.json
 python3 -m http.server 8001
 ```

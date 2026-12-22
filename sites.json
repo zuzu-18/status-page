@@ -10,7 +10,7 @@
     {"name": "Signed container images", "repo": "zuzu-18/secure-image-pipeline", "workflow": "pipeline.yml", "what": "Signs an image and checks that a cluster refuses unsigned ones"},
     {"name": "PostgreSQL restore drill", "repo": "zuzu-18/postgres-restore-drill", "workflow": "drill.yml", "what": "Destroys a database and checks that every row comes back"},
     {"name": "Chatbot over my notes", "repo": "zuzu-18/docs-chatbot", "workflow": "ci.yml", "what": "Tests the note search, the limits and the container"},
-    {"name": "Blue/green on Kubernetes", "repo": "zuzu-18/fluid-devops-challenge", "workflow": "", "what": "Builds, tests and deploys a three-tier app"},
-    {"name": "AWS pipeline with Terraform", "repo": "zuzu-18/cicd-demo", "workflow": "", "what": "Tests and builds a Go service"}
+    {"name": "Blue/green on Kubernetes", "repo": "zuzu-18/fluid-devops-challenge", "workflow": "ci-cd.yml", "what": "Builds, tests and deploys a three-tier app"},
+    {"name": "AWS pipeline with Terraform", "repo": "zuzu-18/cicd-demo", "workflow": "ci-cd.yml", "what": "Tests a Go service, builds its image and deploys it to AWS ECS"}
   ]
 }

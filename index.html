@@ -1,52 +1,142 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Status | Pradeep G</title><meta name="description" content="Live status of Pradeep G's websites and projects.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><circle cx='4' cy='4' r='4' fill='%232446e8'/></svg>">
+<title>Status log | Pradeep G</title>
+<meta name="description" content="A log of whether Pradeep G's websites answer and whether his projects pass their automated tests.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Pradeep G"><meta property="og:title" content="Status log of my sites and projects">
+<meta property="og:description" content="Whether my websites answer and whether my projects pass their automated tests, written by a scheduled check.">
+<meta property="og:url" content="https://status-page-fawn-gamma.vercel.app/"><meta property="og:image" content="https://status-page-fawn-gamma.vercel.app/social.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The words Status log above a list of test runs"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://status-page-fawn-gamma.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2314213d'/><path d='M3 4.5h2M3 8h2M3 11.5h2M7 4.5h6M7 8h6M7 11.5h4' stroke='%23f6f5f0' stroke-width='1.6'/></svg>">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--sky:#cbe4fb;--ink:#0d1a45;--soft:#47527c;--blue:#2446e8;--hot:#ff6a1a;--line:#d5def0}
-*{box-sizing:border-box;margin:0}body{font:17px/1.6 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff}
-.in{max-width:900px;margin:auto;padding:0 24px}header{background:var(--sky);padding:72px 0 64px}
-h1{font-size:clamp(38px,7vw,68px);font-weight:800;font-stretch:125%;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
-header p{margin-top:18px}h2{font-size:28px;font-weight:800;font-stretch:120%;margin:56px 0 8px}
-.row{padding:22px 0;border-bottom:1px solid var(--line)}.top{display:flex;justify-content:space-between;gap:20px;align-items:baseline}
-.top a,.top b{font-weight:700;font-size:19px;color:var(--ink);text-underline-offset:4px}.state{font-weight:700;white-space:nowrap}
-.state::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:currentColor}
-.good{color:var(--blue)}.bad{color:#b83a00}.idle{color:var(--soft)}.row p{color:var(--soft);font-size:16px}.row p a{color:var(--blue)}
-.days{display:flex;gap:2px;height:34px;margin:14px 0 6px}.days i{flex:1;background:var(--line);border-radius:2px}.days .g{background:var(--blue)}.days .w{background:var(--hot)}
-.warn{background:var(--hot);color:var(--ink);padding:10px 16px;border-radius:6px;font-weight:600;margin-top:20px}
-footer{padding:56px 0 72px;color:var(--soft)}footer a{color:var(--blue)}a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-</style></head><body>
-<header><div class="in"><h1 id="head">Checking…</h1><p id="when" role="status"></p><p class="warn" id="old" hidden></p></div></header>
-<main class="in"><section><h2>Websites</h2><div id="websites"></div></section><section><h2>Projects</h2><p>Result of the latest automated test on GitHub.</p><div id="projects"></div></section></main>
-<footer class="in">By <a href="https://portfolio-mauve-two-o77v1s9l4d.vercel.app">Pradeep G</a>. Checked by GitHub Actions. <a href="https://github.com/zuzu-18/status-page">See how it works</a></footer>
-<script>
+:root{color-scheme:light;--paper:#f6f5f0;--ink:#14213d;--soft:#545d73;--line:#c9c7bd;--good:#1f6b45;--bad:#b3261e;--wait:#8a5a00;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+.page{max-width:1240px;margin:auto;padding:28px max(4vw,16px) 48px}
+h1{font-size:28px;font-weight:650;line-height:1.2}h2{font-size:18px;font-weight:650}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mono,time,td.n{font:14px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.good{color:var(--good)}.bad{color:var(--bad)}.wait{color:var(--wait)}.soft{color:var(--soft)}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px}
+#strip{margin-top:8px;font-size:18px}#strip.bad,#strip.wait{font-weight:600}
+#problems{list-style:none;padding:0;margin-top:10px}#problems li{padding:6px 0 6px 14px;border-left:3px solid;margin-top:6px}#problems span,#problems a{color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:0 56px;margin-top:28px;align-items:start}
+.watch{grid-column:2;grid-row:1}.log{grid-column:1;grid-row:1}
+table{width:100%;border-collapse:collapse;margin:0 0 30px}caption{text-align:left;font-size:18px;font-weight:650;padding-bottom:6px}
+th{font-size:14px;font-weight:500;color:var(--soft);text-align:left;padding:4px 0;border-bottom:1px solid var(--ink)}
+td{border-bottom:1px solid var(--line);padding:0;vertical-align:middle}td+td,th+th{padding-left:14px;white-space:nowrap}th.n,td.n{text-align:right}.st{font-weight:600}
+td button{font:inherit;color:inherit;background:none;border:0;padding:9px 0;min-height:44px;width:100%;text-align:left;cursor:pointer;display:flex;gap:9px;align-items:center}
+td button::before{content:"+";font:15px var(--mono);color:var(--soft);width:9px;flex:none}td button[aria-expanded=true]::before{content:"\2212"}td button:hover span{text-decoration:underline;text-underline-offset:3px}
+.more td{padding:4px 0 14px 18px;white-space:normal}.more dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 12px;font-size:15px}.more dt{color:var(--soft)}.more dd{margin:0;overflow-wrap:anywhere}.more a,.log a,footer a,#problems a{padding:5px 0}
+.note{font-size:14px;color:var(--soft);margin:-20px 0 30px}
+.day{margin-top:26px}.day:first-of-type{margin-top:6px}.day h3{font-size:15px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.day ol{list-style:none;padding:0}.day li{display:grid;grid-template-columns:52px 104px minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}.day li>a{color:var(--soft)}.day li small{font-size:14px;color:var(--soft)}
+#all{font:inherit;font-weight:600;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:12px 0;min-height:44px;cursor:pointer}
+figure{margin:0 0 26px}figcaption{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:4px}svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{font:12px var(--mono);fill:var(--soft)}
+footer{border-top:2px solid var(--ink);margin-top:36px;padding-top:14px;color:var(--soft)}footer p+p{margin-top:6px}footer a{color:var(--ink)}
+@media(max-width:1000px){.cols{display:block}.log{margin-top:34px}}
+@media(max-width:560px){.page{padding-top:20px}h1{font-size:25px}.c{display:none}td+td,th+th{padding-left:10px}.day li{grid-template-columns:48px 88px minmax(0,1fr) auto;gap:0 8px}.num{display:none}.more td{padding-left:0}}
+@media(max-width:360px){body{font-size:15px}.day li{grid-template-columns:44px 80px minmax(0,1fr) auto;gap:0 6px}}
+</style></head><body><div class="page">
+<header><h1>Status log</h1><p id="strip" role="status">Loading the latest results.</p><ul id="problems" hidden></ul></header>
+<noscript><p>This page needs JavaScript to read <a href="https://raw.githubusercontent.com/zuzu-18/status-page/data/status.json">status.json</a>.</p></noscript>
+<main class="cols" id="main" hidden><section class="watch" aria-label="What is watched"><div id="sites"></div><div id="times"></div><div id="projects"></div></section><section class="log"><h2>Log</h2><div id="log"></div></section></main>
+<footer><p><a href="https://github.com/zuzu-18/status-page/blob/main/check.py">check.py</a> asks each site for a page, and asks GitHub how the last run of each project ended. A line is added to the log only when something changes.</p>
+<p>GitHub is asked to <a href="https://github.com/zuzu-18/status-page/blob/main/.github/workflows/check.yml">start it every 15 minutes</a>, but it can start late or skip a turn, so the gaps between checks vary.</p>
+<p>Everything here comes from <a href="https://raw.githubusercontent.com/zuzu-18/status-page/data/status.json">status.json</a>, and times are in India (IST). Made by <a href="https://portfolio-mauve-two-o77v1s9l4d.vercel.app">Pradeep G</a>.</p></footer>
+</div><script>
 const local=['localhost','127.0.0.1'].includes(location.hostname);
 const SRC=local?'status.json':'https://raw.githubusercontent.com/zuzu-18/status-page/data/status.json';
+const STALE=2*36e5,OLD=30*864e5,CERT=14,CHART_FROM=24,UPTIME_FROM=7,SHOW=40;
 const $=id=>document.getElementById(id);
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const link=(x,h)=>{const a=el('a','',x);a.href=h;return a};
-const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4)),n=(v,u)=>`${v} ${u}${v===1?'':'s'} ago`;return m<1?'just now':m<60?n(m,'minute'):m<2880?n(Math.round(m/60),'hour'):n(Math.round(m/1440),'day')};
-const LABEL={up:['Up','good'],down:['Down','bad'],pending:['Not live yet','idle'],passed:['Passed','good'],failed:['Failed','bad'],unknown:['No result yet','idle']};
-const row=x=>{const r=el('div','row'),t=el('div','top'),[l,c]=LABEL[x.state];t.append(x.url?link(x.name,x.url):el('b','',x.name),el('span','state '+c,l));r.append(t);return r};
-function website(w){const r=row(w);if(w.state==='pending')return r;
-  const bars=el('div','days');let n=0,ok=0;
-  for(let i=89;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10),v=w.days[d],b=el('i',v?(v.ok===v.checks?'g':'w'):'');
-    b.title=d+': '+(v?`${v.ok} of ${v.checks} checks passed`:'no data');if(v){n+=v.checks;ok+=v.ok}bars.append(b)}
-  const pct=n?(ok===n?'100':(Math.floor(ok/n*1e4)/100).toFixed(2)):'0',days=Object.keys(w.days).length;
-  bars.setAttribute('role','img');bars.setAttribute('aria-label',`Daily uptime, ${pct}% of checks passed`);
-  const p=[`${pct}% of ${n} checks passed over ${days} ${days===1?'day':'days'}`];
-  if(w.state==='up')p.push(`answered in ${w.ms} ms`);else p.push(w.reason);
-  if(w.cert_days!=null)p.push(`certificate valid for ${w.cert_days} more days`);
-  r.append(bars,el('p','',p.join(', ')));return r}
-function project(p){const r=row(p),d=el('p','',p.what+'. ');if(p.run)d.append(link('Tested '+ago(p.when),p.run));r.append(d);return r}
-async function load(){let s;try{const q=await fetch(SRC,{cache:'no-cache'});if(!q.ok)throw 0;s=await q.json()}
-  catch{$('head').textContent='Status is unavailable';$('when').textContent='The latest results could not be loaded. Please try again in a few minutes.';return}
-  const all=[...s.websites,...s.projects],bad=all.filter(x=>['down','failed'].includes(x.state));
-  const live=all.filter(x=>['up','passed'].includes(x.state)).length;
-  $('head').textContent=bad.length===0?(live?'Everything is working':'No results yet'):bad.length===1?`${bad[0].name} has a problem`:`${bad.length} things have a problem`;
-  $('when').textContent='Last checked '+ago(s.updated);
-  const late=Date.now()-new Date(s.updated)>72e5;$('old').hidden=!late;if(late)$('old').textContent='These results are old. The checks may have stopped running.';
-  $('websites').replaceChildren(...s.websites.map(website));$('projects').replaceChildren(...s.projects.map(project))}
+const el=(t,c,...x)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...x.filter(v=>v!=null));return e};
+const link=(x,h,c)=>{const a=el('a',c,x);if(/^https:\/\//.test(h))a.href=h;return a};
+const fmt=o=>{const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',...o});return t=>{const d=new Date(t);if(isNaN(d))throw Error('bad date '+t);return f.format(d)}};
+const clock=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),date=fmt({day:'numeric',month:'short',year:'numeric'}),long=fmt({weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const when=t=>(date(t)===date(Date.now())?'':date(t)+', ')+clock(t)+' IST';
+const span=ms=>{const m=Math.max(1,Math.round(ms/6e4));return m<90?m+' min':m<2880?Math.round(m/60)+' h':Math.round(m/1440)+' days'};
+const count=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const daysLeft=t=>Math.floor((new Date(t)-Date.now())/864e5);
+const opened=new Set();let shown='',all=false;
+
+// every state is a word as well as a colour
+const siteState=(w,stale)=>stale||!['up','down'].includes(w.state)?['Not checked','wait']:w.state==='up'?['Answering','good']:['Not answering','bad'];
+const runState=p=>p.state==='failed'?['Failed','bad']:p.state==='passed'?['Passed',Date.now()-new Date(p.when)>OLD?'soft':'good']:['Unknown','wait'];
+
+function strip(s,stale){
+  const down=s.websites.filter(w=>w.state==='down'),failed=s.projects.filter(p=>p.state==='failed'),up=s.websites.filter(w=>w.state==='up').length,pass=s.projects.filter(p=>p.state==='passed').length;
+  const lines=[],line=(c,...x)=>{const l=el('li',c,el('span','',...x));lines.push(l)};
+  for(const w of down)line('bad',el('b','',w.name),` ${stale?'was':'is'} not answering: ${w.reason}. Since ${when(w.since)}.`);
+  for(const p of failed)line('bad',el('b','',p.name),`: the last run failed${p.reason?' because '+p.reason:''}. It started ${when(p.when)}. `,link('See the run',p.run));
+  for(const w of s.websites){if(!['up','down'].includes(w.state))line('wait',el('b','',w.name),' has no result yet.');
+    if(!w.cert_expires){if(w.state==='up')line('wait',el('b','',w.name),': the certificate could not be read.');continue}
+    const d=daysLeft(w.cert_expires);if(d<CERT)line(d<0?'bad':'wait',el('b','',w.name),`: the certificate ${d<0?'expired':d<1?'expires in less than a day':'expires in '+count(d,'day')}, on ${date(w.cert_expires)}.`)}
+  for(const p of s.projects)if(!['passed','failed'].includes(p.state))line('wait',el('b','',p.name),`: result unknown. ${p.reason||'No finished run yet'}.`);
+  $('problems').replaceChildren(...lines);$('problems').hidden=!lines.length;
+  const o=$('strip'),old=s.projects.filter(p=>runState(p)[1]==='soft').length;
+  o.className=stale?'wait':lines.some(l=>l.className==='bad')?'bad':lines.length?'wait':'';
+  o.textContent=stale?`No check since ${when(s.updated)}. The list below shows how things stood then.`
+    :`${up} of ${count(s.websites.length,'site')} answering. ${pass} of ${count(s.projects.length,'project')} passed their last run${old?`, though ${old===1?'one of those runs is':old+' of those runs are'} more than 30 days old`:''}. Checked ${when(s.updated)}.`;
+  document.title=(stale?'No recent check':lines.length?'Needs a look':'Status log')+' | Pradeep G'}
+
+function table(name,heads,rows){
+  const t=el('table','',el('caption','',name)),tr=el('tr');heads.forEach(([h,c])=>{const th=el('th',c,h);th.scope='col';tr.append(th)});t.append(el('thead','',tr));const b=el('tbody');
+  rows.forEach(({id,cells,more})=>{const btn=el('button','',el('span','',cells[0])),d=el('tr','more'),td=el('td','');btn.type='button';td.colSpan=heads.length;
+    const dl=el('dl');more.forEach(([k,...v])=>dl.append(el('dt','',k),el('dd','',...v)));td.append(dl);d.append(td);
+    const set=on=>{btn.setAttribute('aria-expanded',on);d.hidden=!on;on?opened.add(id):opened.delete(id)};btn.onclick=()=>set(d.hidden);set(opened.has(id));
+    b.append(el('tr','',el('td','',btn),...cells.slice(1)),d)});
+  t.append(b);return t}
+const st=([w,c])=>el('td','st '+c,w);
+const worst=c=>({bad:0,wait:1}[c]??2);
+
+function sites(s,stale){return table('Sites',[['Site'],['State'],['Response','n'],['Certificate until','n c']],[...s.websites].sort((a,b)=>worst(siteState(a,stale)[1])-worst(siteState(b,stale)[1])).map(w=>{
+  const days=Object.values(w.days||{}),n=days.reduce((a,d)=>a+d.checks,0),ok=days.reduce((a,d)=>a+d.ok,0),first=Object.keys(w.days||{})[0];
+  const more=[['Address',link(w.url.replace('https://',''),w.url)],['Rule','Answers without an error at its own address within 10 seconds. It counts as not answering after two failed tries, 5 seconds apart.']];
+  if(w.since)more.push(['State since',when(w.since)]);if(w.cert_expires)more.push(['Certificate',`Valid until ${date(w.cert_expires)}`]);
+  if(n)more.push(['Checks',days.length<UPTIME_FROM?`${ok} of ${n} answered. A percentage appears after ${UPTIME_FROM} days of checks.`:`${ok===n?'100':(Math.floor(ok/n*1e4)/100).toFixed(2)}% of ${n} answered since ${date(first)}`]);
+  return{id:'w'+w.name,cells:[w.name,st(siteState(w,stale)),el('td','n',w.ms==null?'none':w.ms+' ms'),el('td','n c'+(w.cert_expires&&daysLeft(w.cert_expires)<CERT?' wait':''),w.cert_expires?date(w.cert_expires):'unknown')],more}}))}
+
+function projects(s){const p=[...s.projects].sort((a,b)=>worst(runState(a)[1])-worst(runState(b)[1]));
+  const t=table('Projects',[['Project'],['Last run'],['Started','n']],p.map(p=>({id:'p'+p.name,cells:[p.name,st(runState(p)),el('td','n'+(runState(p)[1]==='soft'?' soft':''),p.when?date(p.when):'unknown')],
+    more:[['Test',p.what+'.'],...(p.run?[['Run',link(`${date(p.when)}, ${clock(p.when)} IST`,p.run)]]:[]),...(p.workflow?[['Workflow',link(p.workflow.split('/').pop(),p.workflow)]]:[]),['Code',link(p.url.replace('https://',''),p.url)]]})));
+  const old=p.some(x=>runState(x)[1]==='soft');return[t,...(old?[el('p','note','Grey means the run passed, but more than 30 days ago.')]:[])]}
+
+const WORD={up:['answering','good'],down:['no answer','bad'],passed:['passed','good'],failed:['failed','bad']};
+function log(s){const ev=s.events||[],out=[];if(!ev.length)return[el('p','soft','The log starts with the next check.')];
+  let day='',ol;for(const e of all?ev:ev.slice(0,SHOW)){const d=long(e.time);if(d!==day){day=d;ol=el('ol');out.push(el('div','day',el('h3','',d),ol))}
+    const [w,c]=WORD[e.state]||[e.state,'wait'],run=(/runs\/(\d+)/.exec(e.url)||[])[1],t=el('time','',clock(e.time));t.dateTime=e.time;
+    const note=e.state==='up'&&e.after?'after '+span(new Date(e.time)-new Date(e.after)):e.note;
+    const a=link('',e.url,'mono');a.append(run?'run':'site');if(run)a.append(el('span','num',' '+run));a.setAttribute('aria-label',run?`Run ${run} of ${e.name}`:`Open ${e.name}`);
+    ol.append(el('li','',t,el('span','st '+c,w),el('span','',e.name,note?el('small','',', '+note):null),a))}
+  if(!all&&ev.length>SHOW){const b=el('button','',`Show all ${ev.length} entries`);b.id='all';b.onclick=()=>{all=true;$('log').replaceChildren(...log(s))};out.push(b)}
+  return out}
+
+// response times: one small chart per site on the same scale, once there is something to draw
+function charts(s){const W=innerWidth<620?360:560,H=120,L=64,B=22,NS='http://www.w3.org/2000/svg',data=s.websites.map(w=>[w,Object.entries(w.times||{}).map(([t,ms])=>[+new Date(t),ms])]).filter(([,p])=>p.filter(x=>x[1]!=null).length>=CHART_FROM);
+  if(!data.length)return[];const top=Math.max(...data.flatMap(([,p])=>p.map(x=>x[1]||0))),step=[50,100,200,250,500,1000,2000,2500,5000,10000].find(v=>v*2>=top)||10000,max=step*2;
+  const all=data.flatMap(([,p])=>p.map(x=>x[0])),a=Math.min(...all),b=Math.max(...all),X=t=>L+(t-a)/(b-a||1)*(W-L-8),Y=m=>8+(1-m/max)*(H-B-8);
+  const mk=(t,o,x)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);if(x)e.textContent=x;return e};
+  return[el('h2','','Response time'),el('p','soft','Measured from a GitHub machine, so distance is included.'),...data.map(([w,p])=>{
+    const out=el('span','mono'),svg=mk('svg',{viewBox:`0 0 ${W} ${H}`,tabindex:0,role:'img'}),good=p.filter(x=>x[1]!=null).map(x=>x[1]).sort((x,y)=>x-y),mid=good[good.length>>1],rest=`median ${mid} ms`;
+    svg.setAttribute('aria-label',`${w.name}: ${count(p.length,'check')} since ${when(a)}, ${rest}, slowest ${good[good.length-1]} ms. Use the arrow keys to read each one.`);
+    for(const v of[0,step,max])svg.append(mk('line',{x1:L,x2:W-8,y1:Y(v),y2:Y(v),stroke:v?'#dddbd2':'#c9c7bd'}),mk('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},v.toLocaleString('en-GB')+(v===max?' ms':'')));
+    svg.append(mk('text',{x:L,y:H-4},date(a)),mk('text',{x:W-8,y:H-4,'text-anchor':'end'},date(b)));
+    let d='',pen=0;for(const[t,m]of p){if(m==null){pen=0;svg.append(mk('line',{x1:X(t),x2:X(t),y1:Y(0)-14,y2:Y(0),stroke:'#b3261e','stroke-width':3}));continue}d+=(pen?'L':'M')+X(t).toFixed(1)+' '+Y(m).toFixed(1);pen=1}
+    const hair=mk('line',{y1:8,y2:Y(0),stroke:'#14213d'}),dot=mk('circle',{r:4,fill:'#14213d',stroke:'#f6f5f0','stroke-width':2});hair.style.display=dot.style.display='none';svg.append(mk('path',{d,fill:'none',stroke:'#14213d','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}),hair,dot);out.textContent=rest;
+    let i=p.length;const pick=n=>{i=Math.max(0,Math.min(p.length-1,n));const[t,m]=p[i];hair.style.display='';dot.style.display=m==null?'none':'';hair.setAttribute('x1',X(t));hair.setAttribute('x2',X(t));dot.setAttribute('cx',X(t));if(m!=null)dot.setAttribute('cy',Y(m));out.textContent=`${m==null?'no answer':m+' ms'}, ${date(t)}, ${clock(t)}`};
+    const clear=()=>{hair.style.display=dot.style.display='none';out.textContent=rest;i=p.length};
+    svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;let n=0;p.forEach((q,k)=>{if(Math.abs(X(q[0])-x)<Math.abs(X(p[n][0])-x))n=k});pick(n)};svg.onpointerleave=svg.onblur=clear;
+    svg.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();pick(i+k)}};
+    out.setAttribute('aria-live','polite');return el('figure','',el('figcaption','',w.name,out),svg)})]}
+
+function render(s){if(!Array.isArray(s.websites)||!Array.isArray(s.projects)||!(s.websites.length+s.projects.length))throw Error('incomplete results');
+  const stale=Date.now()-new Date(s.updated)>STALE,key=stale+date(Date.now())+JSON.stringify(s);if(key===shown)return;
+  const parts=[sites(s,stale),charts(s),projects(s),log(s)];strip(s,stale);$('sites').replaceChildren(parts[0]);$('times').replaceChildren(...parts[1]);$('projects').replaceChildren(...parts[2]);$('log').replaceChildren(...parts[3]);$('main').hidden=false;shown=key}
+async function load(){let s;try{const q=await fetch(SRC,{cache:'no-cache',signal:AbortSignal.timeout(15e3)});if(!q.ok)throw Error('HTTP '+q.status);s=await q.json();render(s)}
+  catch(e){console.warn(e);const had=shown;shown='';const o=$('strip');o.className='wait';document.title='No results | Pradeep G';
+    o.textContent=s||e instanceof SyntaxError?'The results file is damaged, so the current state is unknown. The next check should replace it.':'The results could not be loaded, so the current state is unknown.';if(had)o.textContent+=' The list below is from the last time it worked.'}}
 load();setInterval(load,3e5);
 </script></body></html>
