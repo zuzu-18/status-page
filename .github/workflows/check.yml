@@ -2,7 +2,8 @@ name: Check
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # Not on the hour or quarter hour, when GitHub is busiest and drops runs.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
