@@ -1,9 +1,11 @@
 {
   "websites": [
-    {"name": "Portfolio", "url": ""}
+    {"name": "Portfolio", "url": "https://portfolio-mauve-two-o77v1s9l4d.vercel.app"},
+    {"name": "This status page", "url": "https://status-page-fawn-gamma.vercel.app"}
   ],
   "projects": [
     {"name": "High-availability PostgreSQL", "repo": "zuzu-18/HA-Postgres", "workflow": "failover-test.yml", "what": "Kills the primary database on a real cluster and checks the recovery"},
+    {"name": "Serverless resume", "repo": "zuzu-18/serverless-resume", "workflow": "ci.yml", "what": "Tests the visitor counter and checks the Terraform"},
     {"name": "Blue/green on Kubernetes", "repo": "zuzu-18/fluid-devops-challenge", "workflow": "", "what": "Builds, tests and deploys a three-tier app"},
     {"name": "AWS pipeline with Terraform", "repo": "zuzu-18/cicd-demo", "workflow": "", "what": "Tests and builds a Go service"}
   ]
