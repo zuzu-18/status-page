@@ -6,6 +6,7 @@
   "projects": [
     {"name": "High-availability PostgreSQL", "repo": "zuzu-18/HA-Postgres", "workflow": "failover-test.yml", "what": "Kills the primary database on a real cluster and checks the recovery"},
     {"name": "Serverless resume", "repo": "zuzu-18/serverless-resume", "workflow": "ci.yml", "what": "Tests the visitor counter and checks the Terraform"},
+    {"name": "Autoscaling with safe releases", "repo": "zuzu-18/k8s-autoscaling-app", "workflow": "test.yml", "what": "Scales under load and checks that a bad release is stopped"},
     {"name": "Signed container images", "repo": "zuzu-18/secure-image-pipeline", "workflow": "pipeline.yml", "what": "Signs an image and checks that a cluster refuses unsigned ones"},
     {"name": "PostgreSQL restore drill", "repo": "zuzu-18/postgres-restore-drill", "workflow": "drill.yml", "what": "Destroys a database and checks that every row comes back"},
     {"name": "Chatbot over my notes", "repo": "zuzu-18/docs-chatbot", "workflow": "ci.yml", "what": "Tests the note search, the limits and the container"},
