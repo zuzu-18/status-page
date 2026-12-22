@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Status | Pradeep G</title><meta name="description" content="Live status of Pradeep G's websites and projects.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><circle cx='4' cy='4' r='4' fill='%232446e8'/></svg>">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--sky:#cbe4fb;--ink:#0d1a45;--soft:#47527c;--blue:#2446e8;--hot:#ff6a1a;--line:#d5def0}
+*{box-sizing:border-box;margin:0}body{font:17px/1.6 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff}
+.in{max-width:900px;margin:auto;padding:0 24px}header{background:var(--sky);padding:72px 0 64px}
+h1{font-size:clamp(38px,7vw,68px);font-weight:800;font-stretch:125%;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+header p{margin-top:18px}h2{font-size:28px;font-weight:800;font-stretch:120%;margin:56px 0 8px}
+.row{padding:22px 0;border-bottom:1px solid var(--line)}.top{display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.top a,.top b{font-weight:700;font-size:19px;color:var(--ink);text-underline-offset:4px}.state{font-weight:700;white-space:nowrap}
+.state::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:currentColor}
+.good{color:var(--blue)}.bad{color:#b83a00}.idle{color:var(--soft)}.row p{color:var(--soft);font-size:16px}.row p a{color:var(--blue)}
+.days{display:flex;gap:2px;height:34px;margin:14px 0 6px}.days i{flex:1;background:var(--line);border-radius:2px}.days .g{background:var(--blue)}.days .w{background:var(--hot)}
+.warn{background:var(--hot);color:var(--ink);padding:10px 16px;border-radius:6px;font-weight:600;margin-top:20px}
+footer{padding:56px 0 72px;color:var(--soft)}footer a{color:var(--blue)}a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+</style></head><body>
+<header><div class="in"><h1 id="head">Checking…</h1><p id="when" role="status"></p><p class="warn" id="old" hidden></p></div></header>
+<main class="in"><section><h2>Websites</h2><div id="websites"></div></section><section><h2>Projects</h2><p>Result of the latest automated test on GitHub.</p><div id="projects"></div></section></main>
+<footer class="in">By Pradeep G. Checked by GitHub Actions. <a href="https://github.com/zuzu-18/status-page">See how it works</a></footer>
+<script>
+const local=['localhost','127.0.0.1'].includes(location.hostname);
+const SRC=local?'status.json':'https://raw.githubusercontent.com/zuzu-18/status-page/data/status.json';
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const link=(x,h)=>{const a=el('a','',x);a.href=h;return a};
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4)),n=(v,u)=>`${v} ${u}${v===1?'':'s'} ago`;return m<1?'just now':m<60?n(m,'minute'):m<2880?n(Math.round(m/60),'hour'):n(Math.round(m/1440),'day')};
+const LABEL={up:['Up','good'],down:['Down','bad'],pending:['Not live yet','idle'],passed:['Passed','good'],failed:['Failed','bad'],unknown:['No result yet','idle']};
+const row=x=>{const r=el('div','row'),t=el('div','top'),[l,c]=LABEL[x.state];t.append(x.url?link(x.name,x.url):el('b','',x.name),el('span','state '+c,l));r.append(t);return r};
+function website(w){const r=row(w);if(w.state==='pending')return r;
+  const bars=el('div','days');let n=0,ok=0;
+  for(let i=89;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10),v=w.days[d],b=el('i',v?(v.ok===v.checks?'g':'w'):'');
+    b.title=d+': '+(v?`${v.ok} of ${v.checks} checks passed`:'no data');if(v){n+=v.checks;ok+=v.ok}bars.append(b)}
+  const pct=n?(ok===n?'100':(Math.floor(ok/n*1e4)/100).toFixed(2)):'0',days=Object.keys(w.days).length;
+  bars.setAttribute('role','img');bars.setAttribute('aria-label',`Daily uptime, ${pct}% of checks passed`);
+  const p=[`${pct}% of ${n} checks passed over ${days} ${days===1?'day':'days'}`];
+  if(w.state==='up')p.push(`answered in ${w.ms} ms`);else p.push(w.reason);
+  if(w.cert_days!=null)p.push(`certificate valid for ${w.cert_days} more days`);
+  r.append(bars,el('p','',p.join(', ')));return r}
+function project(p){const r=row(p),d=el('p','',p.what+'. ');if(p.run)d.append(link('Tested '+ago(p.when),p.run));r.append(d);return r}
+async function load(){let s;try{const q=await fetch(SRC,{cache:'no-cache'});if(!q.ok)throw 0;s=await q.json()}
+  catch{$('head').textContent='Status is unavailable';$('when').textContent='The latest results could not be loaded. Please try again in a few minutes.';return}
+  const all=[...s.websites,...s.projects],bad=all.filter(x=>['down','failed'].includes(x.state));
+  const live=all.filter(x=>['up','passed'].includes(x.state)).length;
+  $('head').textContent=bad.length===0?(live?'Everything is working':'No results yet'):bad.length===1?`${bad[0].name} has a problem`:`${bad.length} things have a problem`;
+  $('when').textContent='Last checked '+ago(s.updated);
+  const late=Date.now()-new Date(s.updated)>72e5;$('old').hidden=!late;if(late)$('old').textContent='These results are old. The checks may have stopped running.';
+  $('websites').replaceChildren(...s.websites.map(website));$('projects').replaceChildren(...s.projects.map(project))}
+load();setInterval(load,3e5);
+</script></body></html>

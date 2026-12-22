@@ -1,0 +1,10 @@
+{
+  "websites": [
+    {"name": "Portfolio", "url": ""}
+  ],
+  "projects": [
+    {"name": "High-availability PostgreSQL", "repo": "zuzu-18/HA-Postgres", "workflow": "failover-test.yml", "what": "Kills the primary database on a real cluster and checks the recovery"},
+    {"name": "Blue/green on Kubernetes", "repo": "zuzu-18/fluid-devops-challenge", "workflow": "", "what": "Builds, tests and deploys a three-tier app"},
+    {"name": "AWS pipeline with Terraform", "repo": "zuzu-18/cicd-demo", "workflow": "", "what": "Tests and builds a Go service"}
+  ]
+}

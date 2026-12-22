@@ -1,0 +1,40 @@
+name: Check
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [check.py, sites.json, .github/workflows/check.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the previous results
+        run: |
+          if git ls-remote --exit-code origin data > /dev/null; then
+            git fetch -q --depth 1 origin data
+            git show FETCH_HEAD:status.json > status.json
+          fi
+      - name: Check everything
+        run: python3 check.py sites.json status.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save the results
+        # The data branch holds one commit that is replaced each time.
+        run: |
+          mkdir /tmp/data && cp status.json /tmp/data/ && cd /tmp/data
+          git init -q -b data
+          git add status.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "update status"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
