@@ -4,6 +4,7 @@ Usage: python check.py <config> <status file>
 Uses only the standard library. Set GITHUB_TOKEN to raise the GitHub API limit.
 """
 import json, os, socket, ssl, sys, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 
@@ -124,13 +125,16 @@ def check_project(p, old, now):
             "logged": [x["id"] for x in runs]}, events
 
 
+def index(data):
+    return {"sites": {w["name"]: w for w in data["websites"]}, "projects": {p["name"]: p for p in data["projects"]},
+            "events": [e for e in data.get("events", []) if e["time"] and e["name"]]}
+
+
 def load(path):
     """Read the previous results. A missing or broken file means starting again."""
     try:
         with open(path) as f:
-            data = json.load(f)
-        return {"sites": {w["name"]: w for w in data["websites"]}, "projects": {p["name"]: p for p in data["projects"]},
-                "events": [e for e in data.get("events", []) if e["time"] and e["name"]]}
+            return index(json.load(f))
     except FileNotFoundError:
         print("no previous results")
     except (ValueError, KeyError, TypeError, AttributeError) as e:
@@ -138,15 +142,21 @@ def load(path):
     return {"sites": {}, "projects": {}, "events": []}
 
 
+def check_all(cfg, old, now):
+    """Check everything at the same time and return the new results."""
+    with ThreadPoolExecutor(10) as pool:
+        sites = pool.map(lambda s: check_website(s, old["sites"].get(s["name"], {}), now), cfg["websites"])
+        projects = pool.map(lambda p: check_project(p, old["projects"].get(p["name"], {}), now), cfg["projects"])
+        sites, projects = list(sites), list(projects)
+    events = old["events"] + [e for _, new in sites + projects for e in new]
+    return {"updated": now.strftime(ISO), "websites": [s for s, _ in sites], "projects": [p for p, _ in projects],
+            "events": sorted(events, key=lambda e: e["time"], reverse=True)[:EVENTS]}
+
+
 def main(config, status):
     with open(config) as f:
         cfg = json.load(f)
-    old, now = load(status), datetime.now(timezone.utc)
-    sites = [check_website(s, old["sites"].get(s["name"], {}), now) for s in cfg["websites"]]
-    projects = [check_project(p, old["projects"].get(p["name"], {}), now) for p in cfg["projects"]]
-    events = old["events"] + [e for _, new in sites + projects for e in new]
-    result = {"updated": now.strftime(ISO), "websites": [s for s, _ in sites], "projects": [p for p, _ in projects],
-              "events": sorted(events, key=lambda e: e["time"], reverse=True)[:EVENTS]}
+    result = check_all(cfg, load(status), datetime.now(timezone.utc))
     with open(status + ".new", "w") as f:
         json.dump(result, f, indent=1)
     os.replace(status + ".new", status)

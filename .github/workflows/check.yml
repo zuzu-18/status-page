@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [check.py, test_check.py, sites.json, .github/workflows/check.yml]
+    paths: [check.py, api/status.py, test_check.py, sites.json, .github/workflows/check.yml]
 
 permissions:
   contents: write

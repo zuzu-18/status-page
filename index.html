@@ -41,15 +41,16 @@ footer{border-top:2px solid var(--ink);margin-top:36px;padding-top:14px;color:va
 @media(max-width:560px){.page{padding-top:20px}h1{font-size:25px}.c{display:none}td+td,th+th{padding-left:10px}.day li{grid-template-columns:48px 88px minmax(0,1fr) auto;gap:0 8px}.num{display:none}.more td{padding-left:0}}
 @media(max-width:360px){body{font-size:15px}.day li{grid-template-columns:44px 80px minmax(0,1fr) auto;gap:0 6px}}
 </style></head><body><div class="page">
-<header><h1>Status log</h1><p id="strip" role="status">Loading the latest results.</p><ul id="problems" hidden></ul></header>
+<header><h1>Status log</h1><p id="strip" role="status">Checking now. This can take a few seconds.</p><ul id="problems" hidden></ul></header>
 <noscript><p>This page needs JavaScript to read <a href="https://raw.githubusercontent.com/zuzu-18/status-page/data/status.json">status.json</a>.</p></noscript>
 <main class="cols" id="main" hidden><section class="watch" aria-label="What is watched"><div id="sites"></div><div id="times"></div><div id="projects"></div></section><section class="log"><h2>Log</h2><div id="log"></div></section></main>
 <footer><p><a href="https://github.com/zuzu-18/status-page/blob/main/check.py">check.py</a> asks each site for a page, and asks GitHub how the last run of each project ended. A line is added to the log only when something changes.</p>
-<p>GitHub is asked to <a href="https://github.com/zuzu-18/status-page/blob/main/.github/workflows/check.yml">start it every 15 minutes</a>, but it can start late or skip a turn, so the gaps between checks vary.</p>
-<p>Everything here comes from <a href="https://raw.githubusercontent.com/zuzu-18/status-page/data/status.json">status.json</a>, and times are in India (IST). Made by <a href="https://portfolio-mauve-two-o77v1s9l4d.vercel.app">Pradeep G</a>.</p></footer>
+<p>Opening this page <a href="https://github.com/zuzu-18/status-page/blob/main/api/status.py">runs a check</a>, unless there was one in the last 15 minutes. GitHub also <a href="https://github.com/zuzu-18/status-page/blob/main/.github/workflows/check.yml">runs and saves one</a> when its timer allows, so the gaps in the history vary.</p>
+<p>The saved history is in <a href="https://raw.githubusercontent.com/zuzu-18/status-page/data/status.json">status.json</a>, and times are in India (IST). Made by <a href="https://portfolio-mauve-two-o77v1s9l4d.vercel.app">Pradeep G</a>.</p></footer>
 </div><script>
 const local=['localhost','127.0.0.1'].includes(location.hostname);
-const SRC=local?'status.json':'https://raw.githubusercontent.com/zuzu-18/status-page/data/status.json';
+// A fresh check first. If that fails, the last saved one.
+const SOURCES=local?['status.json']:['/api/status','https://raw.githubusercontent.com/zuzu-18/status-page/data/status.json'];
 const STALE=2*36e5,OLD=30*864e5,CERT=14,CHART_FROM=24,UPTIME_FROM=7,SHOW=40;
 const $=id=>document.getElementById(id);
 const el=(t,c,...x)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...x.filter(v=>v!=null));return e};
@@ -75,6 +76,8 @@ function strip(s,stale){
     if(!w.cert_expires){if(w.state==='up')line('wait',el('b','',w.name),': the certificate could not be read.');continue}
     const d=daysLeft(w.cert_expires);if(d<CERT)line(d<0?'bad':'wait',el('b','',w.name),`: the certificate ${d<0?'expired':d<1?'expires in less than a day':'expires in '+count(d,'day')}, on ${date(w.cert_expires)}.`)}
   for(const p of s.projects)if(!['passed','failed'].includes(p.state))line('wait',el('b','',p.name),`: result unknown. ${p.reason||'No finished run yet'}.`);
+  const read=s.projects.filter(p=>p.read),from=read.map(p=>p.read).sort()[0],late=from&&Date.now()-new Date(from)>STALE;
+  if(late&&!stale)line('wait',`GitHub could not be asked about ${count(read.length,'project')} just now. Those results were read ${when(from)}.`);
   $('problems').replaceChildren(...lines);$('problems').hidden=!lines.length;
   const o=$('strip'),old=s.projects.filter(p=>runState(p)[1]==='soft').length;
   o.className=stale?'wait':lines.some(l=>l.className==='bad')?'bad':lines.length?'wait':'';
@@ -135,8 +138,8 @@ function charts(s){const W=innerWidth<620?360:560,H=120,L=64,B=22,NS='http://www
 function render(s){if(!Array.isArray(s.websites)||!Array.isArray(s.projects)||!(s.websites.length+s.projects.length))throw Error('incomplete results');
   const stale=Date.now()-new Date(s.updated)>STALE,key=stale+date(Date.now())+JSON.stringify(s);if(key===shown)return;
   const parts=[sites(s,stale),charts(s),projects(s),log(s)];strip(s,stale);$('sites').replaceChildren(parts[0]);$('times').replaceChildren(...parts[1]);$('projects').replaceChildren(...parts[2]);$('log').replaceChildren(...parts[3]);$('main').hidden=false;shown=key}
-async function load(){let s;try{const q=await fetch(SRC,{cache:'no-cache',signal:AbortSignal.timeout(15e3)});if(!q.ok)throw Error('HTTP '+q.status);s=await q.json();render(s)}
-  catch(e){console.warn(e);const had=shown;shown='';const o=$('strip');o.className='wait';document.title='No results | Pradeep G';
+async function load(){let s,e;for(const src of SOURCES){s=undefined;try{const q=await fetch(src,{cache:'no-cache',signal:AbortSignal.timeout(45e3)});if(!q.ok)throw Error('HTTP '+q.status);s=await q.json();render(s);return}catch(x){console.warn(src,x);e=x}}
+  {const had=shown;shown='';const o=$('strip');o.className='wait';document.title='No results | Pradeep G';
     o.textContent=s||e instanceof SyntaxError?'The results file is damaged, so the current state is unknown. The next check should replace it.':'The results could not be loaded, so the current state is unknown.';if(had)o.textContent+=' The list below is from the last time it worked.'}}
 load();setInterval(load,3e5);
 </script></body></html>

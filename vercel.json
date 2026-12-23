@@ -1,1 +1,4 @@
-{"git": {"deploymentEnabled": {"data": false}}}
+{
+  "git": {"deploymentEnabled": {"data": false}},
+  "functions": {"api/status.py": {"maxDuration": 60}}
+}

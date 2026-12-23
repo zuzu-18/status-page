@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 import check
+from api import status
 
 NOW = datetime(2026, 12, 23, 6, 0, tzinfo=timezone.utc)
 SITE = {"name": "Site", "url": "https://example.com"}
@@ -82,6 +83,18 @@ class PreviousResults(unittest.TestCase):
                 with open(path, "w") as f:
                     f.write(text)
                 self.assertEqual(check.load(path), {"sites": {}, "projects": {}, "events": []}, text)
+
+
+class OnVisit(unittest.TestCase):
+    def test_saved_result_is_kept_and_dated_when_github_refuses(self):
+        old = {"name": "Portfolio", "state": "passed", "when": "2026-12-20T00:00:00Z"}
+        saved = {"updated": "2026-12-22T00:00:00Z", "websites": [], "projects": [old], "events": []}
+        now = {"projects": [{"name": "Portfolio", "state": "unknown"}, {"name": "New", "state": "unknown"}]}
+        with mock.patch.object(status.urllib.request, "urlopen"), mock.patch.object(status.json, "load", return_value=saved), \
+             mock.patch.object(check, "check_all", return_value=now):
+            kept, new = status.current()["projects"]
+        self.assertEqual(kept, {**old, "read": saved["updated"]})
+        self.assertEqual(new["state"], "unknown")
 
 
 if __name__ == "__main__":

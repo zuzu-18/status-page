@@ -6,9 +6,11 @@ Live at https://status-page-fawn-gamma.vercel.app
 
 ## How it works
 
-1. GitHub Actions runs `check.py`. It is scheduled every 15 minutes, but GitHub can start scheduled runs late or skip them.
-2. The result is saved as `status.json` on the `data` branch.
-3. `index.html` reads that file. There is no server and no database.
+1. Opening the page calls `api/status.py`, a small Vercel function that runs `check.py`. The answer is shared by all visitors for 15 minutes.
+2. GitHub Actions also runs `check.py` and saves the result as `status.json` on the `data` branch. That is the history. It is scheduled every 15 minutes, but GitHub can start scheduled runs late or skip them.
+3. If the function fails, the page shows the last saved result and its time.
+
+There is no database and no secret. If GitHub limits the function's requests, a project keeps its last saved result, and the page says when that was read.
 
 `status.json` holds the state of each site and project, 90 days of daily totals, the last 400 response times of each site, and the last 200 log entries.
 
