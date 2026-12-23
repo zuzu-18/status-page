@@ -1,6 +1,8 @@
 {
   "websites": [
     {"name": "Portfolio", "url": "https://portfolio-mauve-two-o77v1s9l4d.vercel.app"},
+    {"name": "Resume", "url": "https://serverless-resume.vercel.app"},
+    {"name": "Chatbot", "url": "https://docs-chatbot-woad.vercel.app"},
     {"name": "This status page", "url": "https://status-page-fawn-gamma.vercel.app"}
   ],
   "projects": [
