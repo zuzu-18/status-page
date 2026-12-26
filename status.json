@@ -1,0 +1,583 @@
+{
+ "updated": "2026-12-26T19:03:01Z",
+ "websites": [
+  {
+   "name": "Portfolio",
+   "url": "https://portfolio-mauve-two-o77v1s9l4d.vercel.app",
+   "state": "up",
+   "since": "2026-12-22T23:19:00Z",
+   "ms": 191,
+   "reason": "",
+   "cert_expires": "2027-01-29T11:46:09Z",
+   "days": {
+    "2026-12-22": {
+     "checks": 7,
+     "ok": 7
+    },
+    "2026-12-23": {
+     "checks": 6,
+     "ok": 6
+    },
+    "2026-12-24": {
+     "checks": 4,
+     "ok": 4
+    },
+    "2026-12-25": {
+     "checks": 4,
+     "ok": 4
+    },
+    "2026-12-26": {
+     "checks": 4,
+     "ok": 4
+    }
+   },
+   "times": {
+    "2026-12-22T23:19:00Z": 147,
+    "2026-12-22T23:39:07Z": 128,
+    "2026-12-23T01:42:56Z": 60,
+    "2026-12-23T03:41:17Z": 393,
+    "2026-12-23T10:58:29Z": 352,
+    "2026-12-23T16:09:19Z": 112,
+    "2026-12-23T17:50:26Z": 302,
+    "2026-12-23T22:17:59Z": 120,
+    "2026-12-24T02:43:39Z": 67,
+    "2026-12-24T09:28:37Z": 134,
+    "2026-12-24T16:46:16Z": 156,
+    "2026-12-24T21:38:23Z": 213,
+    "2026-12-25T01:54:44Z": 106,
+    "2026-12-25T08:52:21Z": 136,
+    "2026-12-25T16:27:10Z": 121,
+    "2026-12-25T21:30:05Z": 191,
+    "2026-12-26T01:35:23Z": 205,
+    "2026-12-26T07:46:49Z": 129,
+    "2026-12-26T14:28:12Z": 154,
+    "2026-12-26T19:03:01Z": 191
+   }
+  },
+  {
+   "name": "Resume",
+   "url": "https://serverless-resume.vercel.app",
+   "state": "up",
+   "since": "2026-12-23T16:09:19Z",
+   "ms": 56,
+   "reason": "",
+   "cert_expires": "2027-01-29T11:46:09Z",
+   "days": {
+    "2026-12-23": {
+     "checks": 3,
+     "ok": 3
+    },
+    "2026-12-24": {
+     "checks": 4,
+     "ok": 4
+    },
+    "2026-12-25": {
+     "checks": 4,
+     "ok": 4
+    },
+    "2026-12-26": {
+     "checks": 4,
+     "ok": 4
+    }
+   },
+   "times": {
+    "2026-12-23T16:09:19Z": 154,
+    "2026-12-23T17:50:26Z": 262,
+    "2026-12-23T22:17:59Z": 106,
+    "2026-12-24T02:43:39Z": 297,
+    "2026-12-24T09:28:37Z": 240,
+    "2026-12-24T16:46:16Z": 181,
+    "2026-12-24T21:38:23Z": 265,
+    "2026-12-25T01:54:44Z": 121,
+    "2026-12-25T08:52:21Z": 111,
+    "2026-12-25T16:27:10Z": 170,
+    "2026-12-25T21:30:05Z": 209,
+    "2026-12-26T01:35:23Z": 189,
+    "2026-12-26T07:46:49Z": 91,
+    "2026-12-26T14:28:12Z": 167,
+    "2026-12-26T19:03:01Z": 56
+   }
+  },
+  {
+   "name": "Chatbot",
+   "url": "https://docs-chatbot-woad.vercel.app",
+   "state": "up",
+   "since": "2026-12-23T16:09:19Z",
+   "ms": 185,
+   "reason": "",
+   "cert_expires": "2027-01-29T11:46:09Z",
+   "days": {
+    "2026-12-23": {
+     "checks": 3,
+     "ok": 3
+    },
+    "2026-12-24": {
+     "checks": 4,
+     "ok": 4
+    },
+    "2026-12-25": {
+     "checks": 4,
+     "ok": 4
+    },
+    "2026-12-26": {
+     "checks": 4,
+     "ok": 4
+    }
+   },
+   "times": {
+    "2026-12-23T16:09:19Z": 117,
+    "2026-12-23T17:50:26Z": 318,
+    "2026-12-23T22:17:59Z": 107,
+    "2026-12-24T02:43:39Z": 362,
+    "2026-12-24T09:28:37Z": 43,
+    "2026-12-24T16:46:16Z": 174,
+    "2026-12-24T21:38:23Z": 192,
+    "2026-12-25T01:54:44Z": 54,
+    "2026-12-25T08:52:21Z": 214,
+    "2026-12-25T16:27:10Z": 185,
+    "2026-12-25T21:30:05Z": 193,
+    "2026-12-26T01:35:23Z": 209,
+    "2026-12-26T07:46:49Z": 75,
+    "2026-12-26T14:28:12Z": 87,
+    "2026-12-26T19:03:01Z": 185
+   }
+  },
+  {
+   "name": "This status page",
+   "url": "https://status-page-fawn-gamma.vercel.app",
+   "state": "up",
+   "since": "2026-12-22T23:19:00Z",
+   "ms": 157,
+   "reason": "",
+   "cert_expires": "2027-01-29T11:46:09Z",
+   "days": {
+    "2026-12-22": {
+     "checks": 7,
+     "ok": 7
+    },
+    "2026-12-23": {
+     "checks": 6,
+     "ok": 6
+    },
+    "2026-12-24": {
+     "checks": 4,
+     "ok": 4
+    },
+    "2026-12-25": {
+     "checks": 4,
+     "ok": 4
+    },
+    "2026-12-26": {
+     "checks": 4,
+     "ok": 4
+    }
+   },
+   "times": {
+    "2026-12-22T23:19:00Z": 144,
+    "2026-12-22T23:39:07Z": 116,
+    "2026-12-23T01:42:56Z": 97,
+    "2026-12-23T03:41:17Z": 411,
+    "2026-12-23T10:58:29Z": 388,
+    "2026-12-23T16:09:19Z": 174,
+    "2026-12-23T17:50:26Z": 314,
+    "2026-12-23T22:17:59Z": 311,
+    "2026-12-24T02:43:39Z": 351,
+    "2026-12-24T09:28:37Z": 49,
+    "2026-12-24T16:46:16Z": 301,
+    "2026-12-24T21:38:23Z": 320,
+    "2026-12-25T01:54:44Z": 75,
+    "2026-12-25T08:52:21Z": 208,
+    "2026-12-25T16:27:10Z": 242,
+    "2026-12-25T21:30:05Z": 209,
+    "2026-12-26T01:35:23Z": 178,
+    "2026-12-26T07:46:49Z": 134,
+    "2026-12-26T14:28:12Z": 175,
+    "2026-12-26T19:03:01Z": 157
+   }
+  }
+ ],
+ "projects": [
+  {
+   "name": "High-availability PostgreSQL",
+   "what": "Kills the primary database on a real cluster and checks the recovery",
+   "url": "https://github.com/zuzu-18/HA-Postgres",
+   "workflow": "https://github.com/zuzu-18/HA-Postgres/blob/main/.github/workflows/failover-test.yml",
+   "state": "passed",
+   "reason": "",
+   "when": "2026-12-22T22:44:41Z",
+   "run": "https://github.com/zuzu-18/HA-Postgres/actions/runs/51189675432",
+   "logged": [
+    "51189675432.1"
+   ]
+  },
+  {
+   "name": "Serverless resume",
+   "what": "Tests the visitor counter and checks the Terraform",
+   "url": "https://github.com/zuzu-18/serverless-resume",
+   "workflow": "https://github.com/zuzu-18/serverless-resume/blob/main/.github/workflows/ci.yml",
+   "state": "passed",
+   "reason": "",
+   "when": "2026-12-23T16:16:27Z",
+   "run": "https://github.com/zuzu-18/serverless-resume/actions/runs/51379332153",
+   "logged": [
+    "51379332153.1",
+    "51366701747.1",
+    "51364818479.1",
+    "51283621731.1",
+    "51199405532.1",
+    "51190173179.1"
+   ]
+  },
+  {
+   "name": "Autoscaling with safe releases",
+   "what": "Scales under load and checks that a bad release is stopped",
+   "url": "https://github.com/zuzu-18/k8s-autoscaling-app",
+   "workflow": "https://github.com/zuzu-18/k8s-autoscaling-app/blob/main/.github/workflows/test.yml",
+   "state": "passed",
+   "reason": "",
+   "when": "2026-12-22T23:09:10Z",
+   "run": "https://github.com/zuzu-18/k8s-autoscaling-app/actions/runs/51194264555",
+   "logged": [
+    "51194264555.1",
+    "51192286562.1",
+    "51189579038.1"
+   ]
+  },
+  {
+   "name": "Signed container images",
+   "what": "Signs an image and checks that a cluster refuses unsigned ones",
+   "url": "https://github.com/zuzu-18/secure-image-pipeline",
+   "workflow": "https://github.com/zuzu-18/secure-image-pipeline/blob/main/.github/workflows/pipeline.yml",
+   "state": "passed",
+   "reason": "",
+   "when": "2026-12-22T23:06:04Z",
+   "run": "https://github.com/zuzu-18/secure-image-pipeline/actions/runs/51193687491",
+   "logged": [
+    "51193687491.1",
+    "51192880146.1",
+    "51192035100.1",
+    "51191820943.1"
+   ]
+  },
+  {
+   "name": "PostgreSQL restore drill",
+   "what": "Destroys a database and checks that every row comes back",
+   "url": "https://github.com/zuzu-18/postgres-restore-drill",
+   "workflow": "https://github.com/zuzu-18/postgres-restore-drill/blob/main/.github/workflows/drill.yml",
+   "state": "passed",
+   "reason": "",
+   "when": "2026-12-22T22:56:33Z",
+   "run": "https://github.com/zuzu-18/postgres-restore-drill/actions/runs/51191910042",
+   "logged": [
+    "51191910042.1",
+    "51191570090.1"
+   ]
+  },
+  {
+   "name": "Chatbot over my notes",
+   "what": "Tests the note search, the limits and the container",
+   "url": "https://github.com/zuzu-18/docs-chatbot",
+   "workflow": "https://github.com/zuzu-18/docs-chatbot/blob/main/.github/workflows/ci.yml",
+   "state": "passed",
+   "reason": "",
+   "when": "2026-12-23T16:20:57Z",
+   "run": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51380310180",
+   "logged": [
+    "51380310180.1",
+    "51379332310.1",
+    "51377192512.1",
+    "51376332757.1",
+    "51375889319.1",
+    "51373494905.1",
+    "51372658881.1",
+    "51370236040.1",
+    "51368216151.1",
+    "51283592856.1",
+    "51199415390.1",
+    "51191338262.1",
+    "51190985184.1"
+   ]
+  },
+  {
+   "name": "Blue/green on Kubernetes",
+   "what": "Builds, tests and deploys a three-tier app",
+   "url": "https://github.com/zuzu-18/fluid-devops-challenge",
+   "workflow": "https://github.com/zuzu-18/fluid-devops-challenge/blob/main/.github/workflows/ci-cd.yml",
+   "state": "passed",
+   "reason": "",
+   "when": "2026-08-07T17:26:08Z",
+   "run": "https://github.com/zuzu-18/fluid-devops-challenge/actions/runs/31202275431",
+   "logged": [
+    "31202275431.1",
+    "31200019555.1",
+    "31192635919.1",
+    "31192153143.1"
+   ]
+  },
+  {
+   "name": "AWS pipeline with Terraform",
+   "what": "Tests a Go service, builds its image and deploys it to AWS ECS",
+   "url": "https://github.com/zuzu-18/cicd-demo",
+   "workflow": "https://github.com/zuzu-18/cicd-demo/blob/main/.github/workflows/ci-cd.yml",
+   "state": "passed",
+   "reason": "",
+   "when": "2026-06-14T19:05:49Z",
+   "run": "https://github.com/zuzu-18/cicd-demo/actions/runs/27509008065",
+   "logged": [
+    "27509008065.1",
+    "27507885685.1",
+    "27507791178.1",
+    "27507530869.1",
+    "27507235930.1",
+    "27507099590.1"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "time": "2026-12-23T16:20:57Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51380310180"
+  },
+  {
+   "time": "2026-12-23T16:16:27Z",
+   "name": "Serverless resume",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/serverless-resume/actions/runs/51379332153"
+  },
+  {
+   "time": "2026-12-23T16:16:27Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51379332310"
+  },
+  {
+   "time": "2026-12-23T16:09:19Z",
+   "name": "Resume",
+   "state": "up",
+   "url": "https://serverless-resume.vercel.app",
+   "note": "first check in this log"
+  },
+  {
+   "time": "2026-12-23T16:09:19Z",
+   "name": "Chatbot",
+   "state": "up",
+   "url": "https://docs-chatbot-woad.vercel.app",
+   "note": "first check in this log"
+  },
+  {
+   "time": "2026-12-23T16:06:36Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51377192512"
+  },
+  {
+   "time": "2026-12-23T16:02:38Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51376332757"
+  },
+  {
+   "time": "2026-12-23T16:00:35Z",
+   "name": "Chatbot over my notes",
+   "state": "failed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51375889319"
+  },
+  {
+   "time": "2026-12-23T15:49:15Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51373494905"
+  },
+  {
+   "time": "2026-12-23T15:45:20Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51372658881"
+  },
+  {
+   "time": "2026-12-23T15:34:02Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51370236040"
+  },
+  {
+   "time": "2026-12-23T15:24:44Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51368216151"
+  },
+  {
+   "time": "2026-12-23T15:17:46Z",
+   "name": "Serverless resume",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/serverless-resume/actions/runs/51366701747"
+  },
+  {
+   "time": "2026-12-23T15:09:09Z",
+   "name": "Serverless resume",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/serverless-resume/actions/runs/51364818479"
+  },
+  {
+   "time": "2026-12-23T08:11:12Z",
+   "name": "Serverless resume",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/serverless-resume/actions/runs/51283621731"
+  },
+  {
+   "time": "2026-12-23T08:11:03Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51283592856"
+  },
+  {
+   "time": "2026-12-22T23:37:03Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51199415390"
+  },
+  {
+   "time": "2026-12-22T23:37:00Z",
+   "name": "Serverless resume",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/serverless-resume/actions/runs/51199405532"
+  },
+  {
+   "time": "2026-12-22T23:19:00Z",
+   "name": "Portfolio",
+   "state": "up",
+   "url": "https://portfolio-mauve-two-o77v1s9l4d.vercel.app",
+   "note": "first check in this log"
+  },
+  {
+   "time": "2026-12-22T23:19:00Z",
+   "name": "This status page",
+   "state": "up",
+   "url": "https://status-page-fawn-gamma.vercel.app",
+   "note": "first check in this log"
+  },
+  {
+   "time": "2026-12-22T23:09:10Z",
+   "name": "Autoscaling with safe releases",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/k8s-autoscaling-app/actions/runs/51194264555"
+  },
+  {
+   "time": "2026-12-22T23:06:04Z",
+   "name": "Signed container images",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/secure-image-pipeline/actions/runs/51193687491"
+  },
+  {
+   "time": "2026-12-22T23:01:49Z",
+   "name": "Signed container images",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/secure-image-pipeline/actions/runs/51192880146"
+  },
+  {
+   "time": "2026-12-22T22:58:40Z",
+   "name": "Autoscaling with safe releases",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/k8s-autoscaling-app/actions/runs/51192286562"
+  },
+  {
+   "time": "2026-12-22T22:57:16Z",
+   "name": "Signed container images",
+   "state": "failed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/secure-image-pipeline/actions/runs/51192035100"
+  },
+  {
+   "time": "2026-12-22T22:56:33Z",
+   "name": "PostgreSQL restore drill",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/postgres-restore-drill/actions/runs/51191910042"
+  },
+  {
+   "time": "2026-12-22T22:56:04Z",
+   "name": "Signed container images",
+   "state": "failed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/secure-image-pipeline/actions/runs/51191820943"
+  },
+  {
+   "time": "2026-12-22T22:54:43Z",
+   "name": "PostgreSQL restore drill",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/postgres-restore-drill/actions/runs/51191570090"
+  },
+  {
+   "time": "2026-12-22T22:53:27Z",
+   "name": "Chatbot over my notes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51191338262"
+  },
+  {
+   "time": "2026-12-22T22:51:33Z",
+   "name": "Chatbot over my notes",
+   "state": "failed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/docs-chatbot/actions/runs/51190985184"
+  },
+  {
+   "time": "2026-12-22T22:47:18Z",
+   "name": "Serverless resume",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/serverless-resume/actions/runs/51190173179"
+  },
+  {
+   "time": "2026-12-22T22:44:41Z",
+   "name": "High-availability PostgreSQL",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/HA-Postgres/actions/runs/51189675432"
+  },
+  {
+   "time": "2026-12-22T22:44:10Z",
+   "name": "Autoscaling with safe releases",
+   "state": "failed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/k8s-autoscaling-app/actions/runs/51189579038"
+  },
+  {
+   "time": "2026-08-07T17:26:08Z",
+   "name": "Blue/green on Kubernetes",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/fluid-devops-challenge/actions/runs/31202275431"
+  },
+  {
+   "time": "2026-06-14T19:05:49Z",
+   "name": "AWS pipeline with Terraform",
+   "state": "passed",
+   "note": "",
+   "url": "https://github.com/zuzu-18/cicd-demo/actions/runs/27509008065"
+  }
+ ]
+}
